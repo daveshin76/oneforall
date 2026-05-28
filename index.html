@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수능 핵심스킬 요약 v.1 — 출제유형 × 전개방식 × 이론</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700;900&family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ══ TOKENS ══ */
+:root{
+  --ink:#0c0b09;--paper:#faf8f3;--cream:#f2ead8;--ivory:#e6dcc6;
+  --border:#ccc0a0;--dim:#8a7a5a;--mute:#b8aa88;
+  --gold:#c49a10;--glt:#e0b830;--gdim:rgba(196,154,16,.12);
+  /* 전개방식 */
+  --mt:#1a5878;--mta:rgba(26,88,120,.1);
+  --ps:#8c2e2e;--psa:rgba(140,46,46,.1);
+  --ce:#1e6e38;--cea:rgba(30,110,56,.1);
+  --co:#7a3810;--coa:rgba(122,56,16,.1);
+  --de:#5a2080;--dea:rgba(90,32,128,.1);
+  --ch:#2e4878;--cha:rgba(46,72,120,.1);
+  --an:#1a6b5a;--ana:rgba(26,107,90,.1);
+  --na:#6b4a1a;--naa:rgba(107,74,26,.1);
+  /* 오답 v3: 4그룹 8유형 + RB + KC */
+  --wi:rgba(26,88,120,.1);--wib:rgba(26,88,120,.35);--wic:#1a5878;   /* ① Intrusion */
+  --ws:rgba(30,110,56,.1);--wsb:rgba(30,110,56,.35);--wsc:#1e6e38;   /* ② Subset */
+  --wo:rgba(90,32,128,.1);--wob:rgba(90,32,128,.35);--woc:#5a2080;   /* ③ Scope Creep */
+  --wa:rgba(140,46,46,.1);--wab:rgba(140,46,46,.35);--wac:#8c2e2e;   /* ④ Antonym */
+  --wc:rgba(122,56,16,.1);--wcb:rgba(122,56,16,.35);--wcc:#7a3810;   /* ⑤ C-E Reversal */
+  --wt:rgba(90,64,16,.1);--wtb:rgba(90,64,16,.35);--wtc:#5a4010;     /* ⑥ TBI */
+  --wm:rgba(46,72,120,.1);--wmb:rgba(46,72,120,.35);--wmc:#2e4878;   /* ⑦ Misattribution */
+  --wf:rgba(60,20,80,.1);--wfb:rgba(60,20,80,.35);--wfc:#3c1450;     /* ⑧ Framing Effect NEW */
+  --wrb:rgba(100,20,20,.1);--wrbb:rgba(160,40,40,.35);--wrbc:#8b1010; /* RB 결합 메커니즘 */
+  --wkc:rgba(20,20,20,.1);--wkcb:rgba(60,60,60,.5);--wkcc:#222;       /* KC 킬러 */
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;overflow-x:hidden}
+
+/* ══ HERO ══ */
+.hero{background:var(--ink);padding:60px 24px 52px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 75%,rgba(26,88,120,.22) 0%,transparent 55%),
+    radial-gradient(ellipse 55% 50% at 88% 15%,rgba(140,46,46,.18) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 30% at 50% 110%,rgba(196,154,16,.12) 0%,transparent 50%),
+    repeating-linear-gradient(90deg,transparent,transparent 119px,rgba(255,255,255,.015) 119px,rgba(255,255,255,.015) 120px),
+    repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(255,255,255,.008) 79px,rgba(255,255,255,.008) 80px)}
+.hero-in{position:relative;max-width:1060px;margin:0 auto}
+.hero-eye{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.45em;color:var(--gold);text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;justify-content:center;gap:14px}
+.hero-eye::before,.hero-eye::after{content:'';width:40px;height:1px;background:rgba(196,154,16,.35)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,5.5vw,60px);font-weight:300;color:#fff;line-height:1.08;margin-bottom:14px;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--glt)}
+.hero-desc{font-family:'Noto Serif KR',serif;font-size:13.5px;color:rgba(255,255,255,.5);max-width:700px;margin:0 auto 36px;line-height:1.9;word-break:keep-all}
+.axis-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px}
+.ax{font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;padding:4px 12px;border:1px solid;letter-spacing:.06em}
+
+/* ══ NAV ══ */
+.nav{position:sticky;top:0;z-index:200;background:rgba(12,11,9,.97);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-brand{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);padding:0 14px 0 0;margin-right:10px;border-right:1px solid rgba(255,255,255,.07);white-space:nowrap;flex-shrink:0;min-height:44px;display:flex;align-items:center}
+.nav a{text-decoration:none;font-size:10.5px;font-weight:700;padding:0 8px;display:flex;align-items:center;min-height:42px;white-space:nowrap;border-bottom:2.5px solid transparent;transition:all .15s;color:rgba(255,255,255,.38);font-family:'IBM Plex Mono',monospace;letter-spacing:.01em}
+.nav a:hover,.nav a.on{color:#fff}
+
+/* ══ MAIN ══ */
+.main{max-width:1200px;margin:0 auto;padding:0 22px 60px}
+.sdiv{display:flex;align-items:center;gap:14px;margin:52px 0 28px;padding-top:6px}
+.sdiv-l{flex:1;height:1px;background:var(--border)}
+.sdiv-s{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+
+/* ══ FLOW DIAGRAM ══ */
+.flow{overflow-x:auto;margin-bottom:40px}
+.flow-row{display:flex;align-items:stretch;min-width:700px;border:1px solid var(--border);overflow:hidden}
+.fc{flex:1;padding:14px 12px;border-right:1px solid var(--border);position:relative;overflow:hidden}
+.fc:last-child{border-right:none}
+.fc-arrow{position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--gold);font-weight:700;z-index:2;background:var(--paper);padding:0 2px;line-height:1}
+.fc:last-child .fc-arrow{display:none}
+.fc-n{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.fc-t{font-size:13px;font-weight:700;line-height:1.4;margin-bottom:6px}
+.fc-d{font-size:11px;color:var(--dim);line-height:1.6}
+.fc-d b{color:var(--ink)}
+
+/* ══ SKILL CARD ══ */
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:16px;margin-bottom:14px}
+.sk{border:1px solid var(--border);background:#fff;overflow:hidden;display:flex;flex-direction:column}
+/* head */
+.sk-h{display:grid;grid-template-columns:58px 1fr 72px;border-bottom:1px solid var(--border)}
+.sk-num{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--cream);border-right:1px solid var(--border);padding:14px 8px}
+.sk-num span:first-child{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;line-height:1}
+.sk-num span:last-child{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:3px}
+.sk-meta{padding:12px 15px}
+.sk-badge{font-family:'IBM Plex Mono',monospace;font-size:8.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#fff;padding:2px 9px;display:inline-block;margin-bottom:6px}
+.sk-meta h3{font-family:'Noto Serif KR',serif;font-size:14px;font-weight:700;line-height:1.3;margin-bottom:3px;word-break:keep-all}
+.sk-meta p{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.04em;line-height:1.5}
+.sk-src{border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 8px;background:var(--cream)}
+.sk-src-l{font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--dim);letter-spacing:.1em;margin-bottom:3px}
+.sk-src-v{font-family:'Noto Serif KR',serif;font-size:12px;font-weight:700;line-height:1.3;word-break:keep-all;text-align:center}
+/* pattern strip */
+.sk-pats{padding:5px 14px;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sk-pats-l{font-family:'IBM Plex Mono',monospace;font-size:7.5px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;margin-right:2px}
+.pat{font-family:'IBM Plex Mono',monospace;font-size:8.5px;font-weight:700;padding:2px 7px;color:#fff;letter-spacing:.04em}
+/* body 3-col */
+.sk-b{display:flex;flex-direction:column;border-bottom:1px solid var(--border)}
+.sk-c{padding:13px 16px;border-right:none;border-bottom:1px solid var(--border);font-size:12.5px;min-width:0}.sk-c:last-child{border-bottom:none}
+.sk-c:last-child{border-right:none}
+.sk-cl{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.sk-c ul{list-style:none;padding:0}
+.sk-c li{padding:3px 0 3px 14px;color:#333;line-height:1.65;font-size:12.5px;display:block;position:relative;word-break:keep-all}
+.sk-c li::before{content:'›';color:var(--mute);position:absolute;left:0;top:4px}
+.sk-c li b{color:var(--ink);font-weight:700;white-space:nowrap}
+.sk-c li em{color:var(--wac);font-style:normal;font-weight:700}
+/* ocd trap chips */
+.wchip{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;padding:1px 6px;border:1px solid;display:inline-flex;align-items:center;margin:1px 2px 0 0;vertical-align:middle;line-height:1.6}
+.wi{background:var(--wi);border-color:var(--wib);color:var(--wic)}
+.ws{background:var(--ws);border-color:var(--wsb);color:var(--wsc)}
+.wo{background:var(--wo);border-color:var(--wob);color:var(--woc)}
+.wa{background:var(--wa);border-color:var(--wab);color:var(--wac)}
+.wc{background:var(--wc);border-color:var(--wcb);color:var(--wcc)}
+.wt{background:var(--wt);border-color:var(--wtb);color:var(--wtc)}
+.wm{background:var(--wm);border-color:var(--wmb);color:var(--wmc)}
+.wok{background:rgba(26,107,58,.09);border-color:rgba(26,107,58,.3);color:#1a6b3a}
+.wf{background:var(--wf);border-color:var(--wfb);color:var(--wfc)}
+.wrb{background:var(--wrb);border-color:var(--wrbb);color:var(--wrbc)}
+.wkc{background:var(--wkc);border-color:var(--wkcb);color:var(--wkcc)}
+/* formula bar */
+.sk-f{padding:12px 16px;background:var(--ink);color:#fff;font-size:12px;line-height:1.75;word-break:keep-all}
+.sk-fl{font-family:'IBM Plex Mono',monospace;font-size:8px;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:5px}
+.sk-f b{color:var(--glt)}
+.sk-f em{color:rgba(255,255,255,.5);font-style:normal;font-size:11px}
+
+/* ══ MASTER MATRIX ══ */
+.mtx{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:36px}
+.mtx th{background:var(--ink);color:#fff;padding:9px 11px;font-family:'IBM Plex Mono',monospace;font-size:8px;letter-spacing:.12em;font-weight:400;text-align:left;white-space:nowrap}
+.mtx td{padding:8px 11px;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.6}
+.mtx tr:nth-child(even) td{background:var(--cream)}
+.mtx td:first-child{font-weight:700;white-space:nowrap}
+.mtx td:nth-child(2){font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim)}
+
+/* ══ CONCESSION-REBUTTAL 쌍 박스 ══ */
+.pair-box{border:1px solid var(--border);overflow:hidden;margin-bottom:32px}
+.pair-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}
+.pair-cell{padding:16px 18px;border-right:1px solid var(--border);min-width:0;overflow-wrap:break-word;word-break:keep-all}
+.pair-cell:last-child{border-right:none}
+.pair-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10px;color:var(--gold);font-weight:700;flex-shrink:0;border-right:1px solid var(--border);white-space:nowrap;font-size:18px;gap:4px}
+.pair-arrow span{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;text-align:center;line-height:1.6}
+.pair-l{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.pair-name{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:700;margin-bottom:5px;word-break:keep-all}
+.pair-desc{font-size:12px;color:#444;line-height:1.7;word-break:keep-all}
+.pair-sig{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim);margin-top:6px;font-style:italic;line-height:1.7;overflow-wrap:anywhere;word-break:break-word}
+
+/* ══ PRINT ══ */
+@media print{
+  .nav,.hero-eye,.hero-desc,.axis-row,.back-top{display:none!important}
+  .hero{padding:20px;background:#000!important;-webkit-print-color-adjust:exact}
+  .sk{break-inside:avoid;page-break-inside:avoid}
+  .sk-f{background:#222!important;-webkit-print-color-adjust:exact}
+  body{font-size:11px}
+}
+
+/* ══ MOBILE ══ */
+@media(max-width:780px){
+  /* 스킬카드 3열 → 1열 */
+  .sk-b{grid-template-columns:1fr}
+  .sk-c{border-right:none;border-bottom:1px solid var(--border)}
+  .sk-c:last-child{border-bottom:none}
+  /* 흐름 다이어그램 세로 */
+  .flow-row{flex-direction:column;min-width:0}
+  .fc{border-right:none;border-bottom:1px solid var(--border)}
+  .fc-arrow{display:none}
+  /* pair-box: 3열 세로 스택 */
+  .pair-row{grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto}
+  .pair-arrow{flex-direction:row;border-right:none;border-bottom:1px solid var(--border);padding:8px 16px;justify-content:flex-start;gap:8px;font-size:16px}
+  .pair-arrow span{font-size:11px}
+  .pair-cell{border-right:none;border-bottom:1px solid var(--border)}
+  .pair-cell:last-child{border-bottom:none}
+  /* sk-grid 1열 */
+  .sk-grid{grid-template-columns:1fr}
+  /* sk-head 조정 */
+  .sk-h{grid-template-columns:56px 1fr 56px}
+  .sk-num span:first-child{font-size:28px}
+  /* nav 폰트 축소 */
+  .nav a{font-size:9.5px;padding:0 7px}
+  .nav-brand{font-size:8.5px;padding-right:10px;margin-right:8px}
+  /* 매트릭스 텍스트 축소 */
+  .mtx td,.mtx th{padding:6px 8px;font-size:11px}
+  #taxonomy>div{grid-template-columns:1fr!important}
+}
+
+footer{background:var(--ink);color:rgba(255,255,255,.3);text-align:center;padding:40px 20px;font-family:'IBM Plex Mono',monospace;font-size:10px;line-height:2}
+footer strong{color:var(--gold);display:block;font-size:11px;margin-bottom:6px}
+.back-top{position:fixed;bottom:20px;right:20px;z-index:100;background:var(--ink);color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;padding:7px 14px;border:1px solid rgba(196,154,16,.4);cursor:pointer;transition:all .2s}
+.back-top:hover{background:var(--gold);color:var(--ink)}
+
+/* ── sk-b 재설계: 2행 레이아웃 ── */
+.sk-b{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;border-bottom:1px solid var(--border);overflow:hidden}
+.sk-b .sk-c:nth-child(1){grid-column:1;grid-row:1;border-right:1px solid var(--border);border-bottom:1px solid var(--border);min-width:0;overflow:hidden}
+.sk-b .sk-c:nth-child(2){grid-column:2;grid-row:1;border-bottom:1px solid var(--border);min-width:0;overflow:hidden}
+.sk-b .sk-c:nth-child(3){grid-column:1/-1;grid-row:2;border-bottom:none;min-width:0;background:rgba(0,0,0,.018)}
+/* steps span 너비 확보 */
+.sk-b .sk-c span[style*="min-width:16px"]{min-width:20px!important}
+/* li 줄바꿈 방지 */
+.sk-c li{white-space:normal;word-break:keep-all;overflow-wrap:break-word}
+.sk-c li b{color:var(--ink);font-weight:700;white-space:nowrap}
+/* sk-cl 컬럼 제목 */
+.sk-c .sk-cl{font-size:8px;letter-spacing:.12em;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid rgba(0,0,0,.06)}
+.sk-b .wchip[style*="font-size:8px"]{font-size:8px!important}
+.sk-c .sk-b span b{color:var(--ink)}.sk-c .sk-b span{color:#444}
+
+/* 정답 확정 steps 번호 색상 */
+.sk-b .sk-c:nth-child(2) .sk-cl::before{content:"";display:inline-block;width:6px;height:6px;background:var(--an);border-radius:50%;margin-right:6px;vertical-align:middle}
+.sk-b span b{white-space:nowrap;color:var(--ink);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero" id="top">
+<div class="hero-in">
+  <div class="hero-eye">논리력 시리즈 · 수능 영어</div>
+  <h1>출제 유형 × 전개방식 × 이론<br><em>핵심 스킬 요약</em> <span style="font-size:clamp(14px,2vw,22px);color:rgba(255,255,255,.35);font-family:'IBM Plex Mono',monospace;font-style:normal;font-weight:300;letter-spacing:.05em">v.1</span></h1>
+  <p class="hero-desc">문제 번호를 보는 순간 전개방식이 보이고, 전개방식이 보이는 순간 이론이 작동하고, 이론이 작동하는 순간 정답이 결정된다. 세 축을 하나로 묶는 실전 레퍼런스.</p>
+  <div class="axis-row">
+    <span class="ax" style="color:#6db4f5;border-color:rgba(109,180,245,.4)">출제유형 11종</span>
+    <span style="color:rgba(255,255,255,.25);font-size:14px">×</span>
+    <span class="ax" style="color:var(--gold);border-color:rgba(196,154,16,.4)">전개방식 8종</span>
+    <span style="color:rgba(255,255,255,.25);font-size:14px">×</span>
+    <span class="ax" style="color:rgba(160,220,160,.75);border-color:rgba(160,220,160,.3)">핵심이론 15개</span>
+  </div>
+  <div class="axis-row">
+    <span class="ax" style="color:rgba(255,255,255,.38);border-color:rgba(255,255,255,.12)">오답 7유형</span>
+    <span class="ax" style="color:rgba(255,255,255,.38);border-color:rgba(255,255,255,.12)">30초 공식</span>
+    <span class="ax" style="color:rgba(255,255,255,.38);border-color:rgba(255,255,255,.12)">신호어 목록</span>
+    <span class="ax" style="color:rgba(255,255,255,.38);border-color:rgba(255,255,255,.12)">인쇄 최적화</span>
+  </div>
+</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="main-nav">
+  <span class="nav-brand">스킬 요약</span>
+  <a href="javascript:void(0)" onclick="goTo('flow')">풀이흐름</a>
+  <a href="javascript:void(0)" onclick="goTo('con-reb')">Con-Reb 쌍</a>
+  <a href="javascript:void(0)" onclick="goTo('sk-claim')">주장·요지</a>
+  <a href="javascript:void(0)" onclick="goTo('sk-topic')">주제·제목</a>
+  <a href="javascript:void(0)" onclick="goTo('sk-blank')">빈칸</a>
+  <a href="javascript:void(0)" onclick="goTo('sk-order')">순서·삽입</a>
+  <a href="javascript:void(0)" onclick="goTo('sk-etc')">요약·어휘·무관</a>
+  <a href="javascript:void(0)" onclick="goTo('master')" style="color:var(--gold)">마스터 매트릭스</a><a href="javascript:void(0)" onclick="goTo('taxonomy')" style="color:var(--wrbc)">오답분류 v2</a>
+</nav>
+
+<div class="main">
+
+<!-- FLOW DIAGRAM -->
+<div class="sdiv" id="flow"><div class="sdiv-l"></div><span class="sdiv-s">수능 영어 통합 풀이 흐름 — 6단계</span><div class="sdiv-l"></div></div>
+<div class="flow">
+<div class="flow-row">
+  <div class="fc" style="background:rgba(26,74,122,.05)">
+    <div class="fc-arrow">→</div>
+    <div class="fc-n">Step 0 · 1초</div>
+    <div class="fc-t" style="color:var(--mt)">번호 확인</div>
+    <div class="fc-d"><b>20·22</b> 주장·요지<br><b>21</b> 함축의미<br><b>23·24</b> 주제·제목<br><b>29·30</b> 어법·어휘<br><b>31~34</b> 빈칸<br><b>35</b> 무관문장<br><b>36·37</b> 순서<br><b>38·39</b> 삽입<br><b>40</b> 요약</div>
+  </div>
+  <div class="fc" style="background:rgba(196,154,16,.05)">
+    <div class="fc-arrow">→</div>
+    <div class="fc-n">Step 1 · 5초</div>
+    <div class="fc-t" style="color:var(--gold)">전개방식 분류</div>
+    <div class="fc-d"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:.08em;display:block;margin-bottom:5px">첫 두 문장 신호어 탐지</span>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div><b style="color:var(--mt)">M-T</b> <span style="color:var(--dim);font-size:10.5px">통념-비판</span> <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#888">Many believe~</span></div>
+<div><b style="color:var(--ps)">P-S</b> <span style="color:var(--dim);font-size:10.5px">문제-해결</span> <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#888">Problem / fail to</span></div>
+<div><b style="color:var(--ce)">C-E</b> <span style="color:var(--dim);font-size:10.5px">인과관계</span> <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#888">because / leads to</span></div>
+<div><b style="color:var(--co)">C-C</b> <span style="color:var(--dim);font-size:10.5px">비교-대조</span> <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#888">whereas / contrast</span></div>
+<div><b style="color:var(--de)">D-E</b> <span style="color:var(--dim);font-size:10.5px">정의-예시</span> <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#888">refers to / is defined</span></div>
+<div><b style="color:var(--an)">A-S</b> <span style="color:var(--dim);font-size:10.5px">분석-종합</span> <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#888">A study found~</span></div>
+<div><b style="color:var(--na)">N-D</b> <span style="color:var(--dim);font-size:10.5px">서사-묘사</span> <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#888">Once / One day~</span></div>
+</div></div>
+  </div>
+  <div class="fc" style="background:rgba(140,46,46,.05)">
+    <div class="fc-arrow">→</div>
+    <div class="fc-n">Step 2 · 10초</div>
+    <div class="fc-t" style="color:var(--ps)">Nucleus 탐지</div>
+    <div class="fc-d"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:.08em;display:block;margin-bottom:5px">전개방식별 정답 소스 위치</span>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div><b style="color:var(--mt)">M-T</b> <span style="font-size:11px;color:#333">However 이후 첫 주장</span></div>
+<div><b style="color:var(--ps)">P-S</b> <span style="font-size:11px;color:#333">Problem 반대 = Solution</span></div>
+<div><b style="color:var(--de)">D-E</b> <span style="font-size:11px;color:#333">Definition 문장</span></div>
+<div><b style="color:var(--an)">A-S</b> <span style="font-size:11px;color:#333">In sum / Synthesis</span></div>
+<div><b style="color:var(--co)">C-C</b> <span style="font-size:11px;color:#333">비교 결론</span></div>
+<div><b style="color:var(--na)">N-D</b> <span style="font-size:11px;color:#333">Coda 교훈 구간</span></div>
+</div>
+<div style="margin-top:5px;font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ps);font-weight:700">★ Nucleus = 정답 소스</div></div>
+  </div>
+  <div class="fc" style="background:rgba(90,32,128,.05)">
+    <div class="fc-arrow">→</div>
+    <div class="fc-n">Step 3 · 15초</div>
+    <div class="fc-t" style="color:var(--de)">이론 적용</div>
+    <div class="fc-d"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:.08em;display:block;margin-bottom:5px">유형별 핵심 이론</span>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div><b style="color:var(--de)">Toulmin</b> <span style="font-size:11px;color:#333">빈칸 = Warrant 역산</span></div>
+<div><b style="color:var(--an)">Macro-rules</b> <span style="font-size:11px;color:#333">예시삭제→주제 도출</span></div>
+<div><b style="color:var(--ce)">Given-New</b> <span style="font-size:11px;color:#333">순서·삽입 흐름</span></div>
+<div><b style="color:var(--na)">Grice</b> <span style="font-size:11px;color:#333">함축의미 역산</span></div>
+<div><b style="color:var(--co)">Winter</b> <span style="font-size:11px;color:#333">대칭 역산 (비교)</span></div>
+<div><b style="color:var(--ch)">Kempson</b> <span style="font-size:11px;color:#333">삽입 위치 확정</span></div>
+<div><b style="color:var(--mt)">Mauranen</b> <span style="font-size:11px;color:#333">Shell Noun 캡슐화</span></div>
+</div></div>
+  </div>
+  <div class="fc" style="background:rgba(140,46,46,.05)">
+    <div class="fc-arrow">→</div>
+    <div class="fc-n">Step 4 · 15초</div>
+    <div class="fc-t" style="color:var(--ps)">오답 소거</div>
+    <div class="fc-d"><b style="font-size:9.5px;color:var(--wic);display:block;margin-bottom:3px;font-family:'IBM Plex Mono',monospace;letter-spacing:.08em">① 소재</b><span class="wchip wi" style="font-size:8px">Intrusion</span> <span class="wchip ws" style="font-size:8px">Subset</span> <span class="wchip wo" style="font-size:8px">Scope</span><br>
+<b style="font-size:9.5px;color:var(--wac);display:block;margin-top:4px;margin-bottom:3px;font-family:'IBM Plex Mono',monospace;letter-spacing:.08em">② 방향</b><span class="wchip wa" style="font-size:8px">Antonym</span> <span class="wchip wc" style="font-size:8px">CER</span><br>
+<b style="font-size:9.5px;color:var(--wtc);display:block;margin-top:4px;margin-bottom:3px;font-family:'IBM Plex Mono',monospace;letter-spacing:.08em">③ 위치</b><span class="wchip wt" style="font-size:8px">TBI</span> <span class="wchip wm" style="font-size:8px">Mis</span><br>
+<b style="font-size:9.5px;color:var(--glt);display:block;margin-top:4px;margin-bottom:3px;font-family:'IBM Plex Mono',monospace;letter-spacing:.08em">④ 프레임 ★</b><span class="wchip wf" style="font-size:8px">⑧Framing</span><br>
+<span class="wchip wrb" style="font-size:8px;margin-top:3px">RB</span> <span style="font-size:10px;color:var(--dim)">모든 단계 결합</span></div>
+  </div>
+  <div class="fc" style="background:rgba(26,107,58,.05)">
+    <div class="fc-n">Step 5 · 5초</div>
+    <div class="fc-t" style="color:var(--an)">정답 확정</div>
+    <div class="fc-d">Paraphrase 검증:<br><b>지문 단어 0%</b><br><b>의미 100% 일치</b><br>Chomsky Deep Str.<br>남은 하나 = 정답</div>
+  </div>
+</div>
+</div>
+
+<!-- CONCESSION-REBUTTAL 쌍 -->
+<div class="sdiv" id="con-reb"><div class="sdiv-l"></div><span class="sdiv-s">RST 핵심 쌍 — Concession · Rebuttal 쌍 법칙</span><div class="sdiv-l"></div></div>
+<div class="pair-box">
+  <div class="pair-row">
+    <div class="pair-cell" style="background:rgba(26,88,120,.05)">
+      <div class="pair-l">Slot A · 오답 지역</div>
+      <div class="pair-name" style="color:var(--mt)">Concession <span style="font-size:12px;color:var(--dim);font-family:'IBM Plex Mono',monospace;font-weight:400">양보·통념</span></div>
+      <div class="pair-desc">독자가 이미 알고 있는 통념. 필자가 일부 인정하는 내용. <strong>이 내용을 주제·요지 정답으로 고르면 ⑥ True-but-Irrelevant 오답.</strong> 반드시 뒤에 Rebuttal이 따라온다.</div>
+      <div class="pair-sig">Many people believe · It is true that · Of course · Although · No doubt · Admittedly</div>
+    </div>
+    <div class="pair-arrow">→<span>However<br>But / Yet</span></div>
+    <div class="pair-cell" style="background:rgba(46,72,120,.06)">
+      <div class="pair-l">Slot B · 정답 지역 시작</div>
+      <div class="pair-name" style="color:var(--ch)">Rebuttal <span style="font-size:12px;color:var(--dim);font-family:'IBM Plex Mono',monospace;font-weight:400">반박·전환</span></div>
+      <div class="pair-desc">Concession을 뒤집는 필자의 반박. However/But 이후 첫 문장. <strong>이 문장부터 집중 독해 시작 = Nucleus(주제문)가 여기서 시작된다.</strong> Concession 없이 단독 존재 불가.</div>
+      <div class="pair-sig">However · But · In fact · In reality · Contrary to this · Nevertheless</div>
+    </div>
+    <div class="pair-arrow">→</div>
+    <div class="pair-cell" style="background:rgba(140,46,46,.05)">
+      <div class="pair-l">Slot B · 정답 지역</div>
+      <div class="pair-name" style="color:var(--ps)">Nucleus <span style="font-size:12px;color:var(--dim);font-family:'IBM Plex Mono',monospace;font-weight:400">핵심주제문</span></div>
+      <div class="pair-desc">글 전체가 전달하는 단 하나의 중심 명제. <strong>주제·요지·빈칸 정답 = 이 문장의 Paraphrase.</strong> 삭제하면 글이 성립하지 않는 유일한 문장.</div>
+      <div class="pair-sig">You should/must · Therefore · Clearly · Indeed · This means that</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 주장·요지·함축 ═══════════ -->
+<div class="sdiv" id="sk-claim"><div class="sdiv-l"></div><span class="sdiv-s">주장 · 요지 · 함축의미 — 20 · 21 · 22번</span><div class="sdiv-l"></div></div>
+<div class="sk-grid">
+
+<!-- 20번 주장 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--mt)"><span>20</span><span>주장</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--mt)">필자의 주장</span>
+      <h3>M-T 통념-비판 구조</h3>
+      <p>RST · Toulmin Claim · Hyland Booster · Bakhtin 다성성</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">정답 소스</div><div class="sk-src-v" style="color:var(--mt)">Slot B<br>Nucleus</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--mt)">M-T</span><span class="pat" style="background:var(--ps)">P-S</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>M-T 확인</b>: 첫 문장 Many believe~/It is assumed~</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Slot A 범위</b> 확정: 통념 끝 위치 파악</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Rebuttal 탐지</b>: However/But/In fact 위치</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Nucleus</b>: Rebuttal 이후 You should/must 문장</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>예측</b>: Nucleus 문장을 한국어로 1줄 요약</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>선지 대조</b>: 예측과 심층구조 동일한가?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>확정</b>: 지문 단어 없고 의미 100% 일치</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>최종</b>: 선택한 선지가 Slot B 내용인가?</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>소재</b> — 핵심 명사 지문에 있나?</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>방향</b> — Slot B 방향과 같나?</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>위치</b> — Slot A(통념) 내용 아닌가?</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wt" style="font-size:8px">⑥TBI</span><span class="wchip wi" style="font-size:8px">①Int</span><span class="wchip wa" style="font-size:8px">④Ant</span><span class="wchip wrb" style="font-size:8px">RB</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2025년 9월 고3 · 20번</span>
+    "<em>Business leaders...focus on finding bad apples and punishing them.</em>" → Concession(통념: 의도적 위반)<br>
+    "In fact, many problems are <b>unintentional failings</b>." → Rebuttal<br>
+    "<b>Create clear standards and educate employees</b>" → Nucleus = 정답 ②
+  </div>
+</div>
+
+<!-- 21번 함축의미 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--de)"><span>21</span><span>함축[3점]</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--de)">함축의미</span>
+      <h3>Conceptual Metaphor · Grice Implicature</h3>
+      <p>N-D 서사·비유 · Labov Coda · Kintsch 상황 모델</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">정답 소스</div><div class="sk-src-v" style="color:var(--de)">Grice<br>Implicature</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--na)">N-D</span><span class="pat" style="background:var(--de)">D-E 비유</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>비유 확인</b>: 밑줄 = 비유·은유 표현</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>프레임 확정</b>: X is like Y → X 도메인</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Coda 위치</b>: 서사 마지막 교훈 구간</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>매핑</b>: Y속성 → X 도메인으로 이전</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>표면 해석 금지</b>: 글자 그대로 읽지 않는다</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>프레임 내 의미</b>: STRESS IS BURDEN → 잔 내려놓기 = 해소</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>선지 검증</b>: '프레임 안에서 이 선지가 의미있나?'</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Framing 주의</b>: 이중부정으로 방향 뒤집기</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>표면 해석</b> 선지 즉시 소거</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>프레임 역방향</b> 소거 (④Antonym)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>프레임 밖 소재</b> 소거 (①Intrusion)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>이중부정</b> 풀기 → 최종 의미 확인</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wa" style="font-size:8px">④Ant</span><span class="wchip wi" style="font-size:8px">①Int</span><span class="wchip wf" style="font-size:8px">⑧Framing</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2025년 9월 고3 · 21번</span>
+    "come back home again" 밑줄 → MUSIC IS A JOURNEY 프레임<br>
+    "home" = 출발점 = 같은 이름의 음 → <b>옥타브(주파수 2배)로 돌아옴</b><br>
+    정답 ③ "같은 이름이지만 다른 음고의 음에 도달함" = Paraphrase ✓
+  </div>
+</div>
+
+<!-- 22번 요지 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--mt)"><span>22</span><span>요지</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--mt)">글의 요지</span>
+      <h3>Macro-rules 3단계 · RST Nucleus</h3>
+      <p>M-T · D-E · A-S 복합 · Hyland Hedge · van Dijk</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">정답 소스</div><div class="sk-src-v" style="color:var(--mt)">거시<br>명제</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--mt)">M-T</span><span class="pat" style="background:var(--de)">D-E</span><span class="pat" style="background:var(--an)">A-S</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>전개방식</b>: M-T / D-E / A-S 확인</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>예시 표지</b>: For example / such as 위치</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Nucleus 탐지</b>: However 이후 또는 In sum</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>거시명제</b>: 예시 삭제 → 일반화</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>거시명제 예측</b>: Nucleus를 한국어로 1문장</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>바구니 검증</b>: 선지가 지문 전체 예시를 포괄?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>확정</b>: 지문 Hedge(can/may) 유지한 Paraphrase</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>TBI 마지막 확인</b>: Slot A 내용 아닌가?</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>소재</b> 없으면 소거</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>방향</b> 반대면 소거 (④Antonym)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>바구니 좁음</b> 소거 (②Subset)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>Slot A</b> 내용이면 소거 (⑥TBI)</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wt" style="font-size:8px">⑥TBI</span><span class="wchip ws" style="font-size:8px">②Sub</span><span class="wchip wo" style="font-size:8px">③Scope</span><span class="wchip wrb" style="font-size:8px">RB</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2025년 9월 고3 · 22번</span>
+    social capital(정의) + job lead·recommendation·profile(예시) → <b>예시 삭제</b><br>
+    → "소셜미디어를 통한 관계망 확장 = 사회적 자본" = 거시명제<br>
+    정답 ① "소셜미디어를 통한 관계망의 확장은 중요한 사회적 자본이 된다"
+  </div>
+</div>
+
+</div><!-- /sk-grid -->
+
+<!-- ═══════════ 주제·제목 ═══════════ -->
+<div class="sdiv" id="sk-topic"><div class="sdiv-l"></div><span class="sdiv-s">주제 · 제목 — 23 · 24번</span><div class="sdiv-l"></div></div>
+<div class="sk-grid">
+
+<!-- 23번 주제 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--de)"><span>23</span><span>주제</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--de)">글의 주제</span>
+      <h3>D-E + A-S · Macro-rules · Rosch 범주화</h3>
+      <p>van Dijk 상위구조 · Kinneavy Referential · Fillmore Frame</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">정답 소스</div><div class="sk-src-v" style="color:var(--de)">거시<br>명제</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--de)">D-E</span><span class="pat" style="background:var(--an)">A-S</span><span class="pat" style="background:var(--mt)">M-T</span><span class="pat" style="background:var(--co)">C-C</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>D-E 확인</b>: Definition 문장에 밑줄</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>예시 경계</b>: For example 이후 = Satellite</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>A-S 확인</b>: 실험 결과 → In sum 탐지</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>거시명제</b> = Definition 또는 Synthesis</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>거시명제 예측</b>: 지문 최상위 명제 1문장</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">↳</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>①</b> '모든 예시 포괄?' → No = Subset 소거</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">↳</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>②</b> '지문이 직접 주장?' → No = Scope 소거</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>남은 하나</b> = 정답</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>소재</b> 없으면 소거 (①Intrusion)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>방향</b> 반대면 소거 (④Antonym)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>바구니 좁음</b> 소거 (②Subset)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>바구니 넓음</b> 소거 (③Scope)</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip ws" style="font-size:8px">②Sub</span><span class="wchip wo" style="font-size:8px">③Scope</span><span class="wchip wi" style="font-size:8px">①Int</span><span class="wchip wa" style="font-size:8px">④Ant</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2025년 9월 고3 · 23번</span>
+    biographer(문서·인터뷰·기록) vs life narrator(개인 기억 중심) 비교<br>
+    주제 = "두 유형의 <b>증거 역할 차이</b>" → ①<br>
+    ④ "유사성" → Antonym 오답(지문은 차이 강조)
+  </div>
+</div>
+
+<!-- 24번 제목 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--an)"><span>24</span><span>제목[3점]</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--an)">글의 제목</span>
+      <h3>A-S + M-T · 역설 구조 · Gavrilov RB</h3>
+      <p>Macro-rules 압축 · Aristotle 수사학 · Recognition Bias</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">정답 소스</div><div class="sk-src-v" style="color:var(--an)">역설<br>압축</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--an)">A-S</span><span class="pat" style="background:var(--mt)">M-T</span><span class="pat" style="background:var(--de)">D-E</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>A-S/M-T</b> 구조 확인</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Virus Code 경보</b>: 지문 단어 든 선지 의심</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>거시명제 확정</b>: Nucleus 압축</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>역설 구조</b> 탐지: A but B 긴장 관계</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>거시명제 → 압축 표현</b> 예측</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>RB 역원칙</b>: 지문 단어 많은 선지 = 의심</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>역설 구조</b> 포착한 선지 = 정답 후보</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>KC 확인</b>: RB+Scope+Framing 복합 함정</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>지문 단어 많음</b> → RB 의심</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>예시 하나만</b> 커버 → ②Subset 소거</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>지문보다 넓음</b> → ③Scope 소거</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>KC 복합 함정</b> → 4단계 프로토콜</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wrb" style="font-size:8px">RB+①Int</span><span class="wchip ws" style="font-size:8px">②Sub</span><span class="wchip wo" style="font-size:8px">③Scope</span><span class="wchip wkc" style="font-size:8px">KC</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2025년 9월 고3 · 24번</span>
+    수도원: 세상과 격리(Concession) + 사회 전체를 위해 기능(Nucleus)<br>
+    정답 ③ "The Grace of Solitude: <b>Detached from but Attached to Society</b>"<br>
+    역설 구조 = 격리(detached) ↔ 사회 기여(attached) 동시 포착
+  </div>
+</div>
+
+</div><!-- /sk-grid -->
+
+<!-- ═══════════ 빈칸 ═══════════ -->
+<div class="sdiv" id="sk-blank"><div class="sdiv-l"></div><span class="sdiv-s">빈칸 추론 — 31 · 32 · 33 · 34번</span><div class="sdiv-l"></div></div>
+<div class="sk-grid">
+
+<!-- 31번 빈칸 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--de)"><span>31</span><span>빈칸</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--de)">빈칸 추론 (앞부분)</span>
+      <h3>Fillmore Frame · Mauranen Shell Noun</h3>
+      <p>D-E 정의 자리 · Toulmin Claim · Hoey SPSE Solution</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">빈칸 위치</div><div class="sk-src-v" style="color:var(--de)">Definition<br>/ Claim</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--de)">D-E</span><span class="pat" style="background:var(--ps)">P-S</span><span class="pat" style="background:var(--mt)">M-T</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>D-E 확인</b>: 빈칸 = Definition 자리</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Shell 표지</b>: Such ___ / This ___ 탐지</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>예시 목록</b>: 빈칸 뒤 예시들 나열 확인</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Fillmore Frame</b>: 예시들 공통 프레임 추출</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>예측</b>: 예시들 공통 상위 개념 = 빈칸 후보</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>대입 검증</b>: 빈칸 넣었을 때 논리 성립?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>확정</b>: 지문 단어 없는 Paraphrase</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>범위</b>: 너무 넓지 않은가? (③Scope 경보)</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>소재</b> 없으면 소거 (①Intrusion)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>방향 반대</b> 소거 (④Antonym)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>범위 과잉</b> 소거 (③Scope)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>대입 후</b> 전후 문맥 자연스러운가?</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wi" style="font-size:8px">①Int</span><span class="wchip wa" style="font-size:8px">④Ant</span><span class="wchip wo" style="font-size:8px">③Scope</span><span class="wchip wrb" style="font-size:8px">RB</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2025년 9월 고3 · 31번</span>
+    Bower birds: 돌 크기 배치 → forced perspective → 수컷이 더 크게 보임<br>
+    프레임 이름: 시각적 지각 조작 = <b>perceptual biases</b><br>
+    정답 ② "perceptual biases" — Fillmore Frame: 포식자 지각 조작 프레임
+  </div>
+</div>
+
+<!-- 32번 빈칸 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--co)"><span>32</span><span>빈칸[3점]</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--co)">빈칸 추론 (중간)</span>
+      <h3>Winter Matching · 대칭 역산 · Werth DST</h3>
+      <p>C-C 비교-대조 · Toulmin Warrant · Kintsch 통합</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">빈칸 위치</div><div class="sk-src-v" style="color:var(--co)">Warrant<br>/ Contrast</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--co)">C-C</span><span class="pat" style="background:var(--ce)">C-E</span><span class="pat" style="background:var(--mt)">M-T</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>C-C 확인</b>: On the other hand / whereas 탐지</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>A축 속성</b> 목록 작성 (빈칸 앞 단락)</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>대칭 위치</b>: 빈칸이 B축 어느 속성 자리?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>C-E 확인</b>: 인과 사슬 단절 위치 파악</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>A축 반대 예측</b>: 각 속성 → 반대 개념</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>대칭 확인</b>: 예측값이 B축 맥락과 일치?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>대입 검증</b>: 빈칸+문장 논리 성립?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>CER 경보</b>: A→B를 B→A로 뒤집은 선지</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>대칭 방향 역전</b> 소거 (⑤CER)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>축 밖 소재</b> 소거 (①Intrusion)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>Slot A 내용</b> 소거 (⑥TBI)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>KC 복합</b> → 이중부정 풀기</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wc" style="font-size:8px">⑤CER</span><span class="wchip wi" style="font-size:8px">①Int</span><span class="wchip wt" style="font-size:8px">⑥TBI</span><span class="wchip wkc" style="font-size:8px">KC</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2023년 3월 고2 · 32번</span>
+    dot-com 광고 교환: "no money changed hands" (원인)<br>
+    빈칸: <b>"resulted in no additional cash inflow"</b> (결과)<br>
+    Winter 대칭: "reported revenue ↑" ↔ "actual cash ↔변화없음"
+  </div>
+</div>
+
+<!-- 33번 빈칸 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--an)"><span>33</span><span>빈칸</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--an)">빈칸 추론 (핵심)</span>
+      <h3>Kintsch C-I · Macro-rules 구성</h3>
+      <p>A-S 분석-종합 · D-E 정의 · Bereiter Knowledge Transforming</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">빈칸 위치</div><div class="sk-src-v" style="color:var(--an)">Synthesis<br>/ Claim</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--an)">A-S</span><span class="pat" style="background:var(--de)">D-E</span><span class="pat" style="background:var(--ce)">C-E</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>A-S 확인</b>: Evidence × N 나열</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>빈칸 위치</b>: Synthesis 자리 확인</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Evidence 스캔</b>: 공통 결론 방향 파악</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Evaluation 탐지</b>: 'This was a triumph' 구간</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Evidence 귀납</b>: 공통 결론 = 빈칸 후보</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Macro-rules</b>: Evidence 삭제 → 상위 명제</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>대입 검증</b>: 빈칸+앞뒤 문장 논리 성립?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Bereiter 경보</b>: 스키마 함정 의식</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>결론 반대 방향</b> 소거 (④Antonym)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>인과 역전</b> 소거 (⑤CER)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>실험 프레임 밖</b> 소거 (①Intrusion)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>KC 복합 함정</b> → 4단계 프로토콜</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wa" style="font-size:8px">④Ant</span><span class="wchip wc" style="font-size:8px">⑤CER</span><span class="wchip wi" style="font-size:8px">①Int</span><span class="wchip wkc" style="font-size:8px">KC</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2022년 6월 고1 · 33번</span>
+    Princeton 실험: 환경 풍부 → 열등 쥐가 우수 쥐만큼 수행<br>
+    Synthesis = "nurture over nature" → Warrant 빈칸:<br>
+    <b>"Genes are turned on or off based on what is around you"</b>
+  </div>
+</div>
+
+<!-- 34번 빈칸 킬러 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--ps)"><span>34</span><span>빈칸[3점]</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--ps)">빈칸 추론 킬러</span>
+      <h3>Toulmin Warrant · Hoey SPSE Problem 원인</h3>
+      <p>P-S · M-T · Swales CARS Move 2 · Nystrand Given-New</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">빈칸 위치</div><div class="sk-src-v" style="color:var(--ps)">Warrant<br>/ Cause</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--ps)">P-S</span><span class="pat" style="background:var(--mt)">M-T</span><span class="pat" style="background:var(--de)">D-E</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>P-S/M-T</b>: Problem 또는 Concession 확인</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>빈칸 위치</b>: Cause 자리 vs Solution 자리 구분</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Data 수집</b>: 지문 후반 Elaboration 단서 2개+</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Claim 확정</b>: 지문 결론 문장</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Toulmin 역산</b>: Data + Claim → Warrant 예측</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>단서 통합</b>: '미래시제'+'물리적 거리' → 공통어</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>대입 검증</b>: Warrant 넣어 논리 완성?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>CER 경보</b>: Solution이 Cause 자리에 들어간 선지</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>Solution→Cause 자리</b> = CER 소거</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>주체 혼동</b> 소거 (⑦Misattribution)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>이중부정</b> 풀어 최종 확인 (⑧Framing)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>KC 3중 복합</b> → 단계별 실행</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wc" style="font-size:8px">⑤CER</span><span class="wchip wm" style="font-size:8px">⑦Mis</span><span class="wchip wf" style="font-size:8px">⑧Framing</span><span class="wchip wkc" style="font-size:8px">KC</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2022년 6월 고1 · 34번</span>
+    Problem: "rare town actually carrying out a plan"<br>
+    Elaboration 단서: ①미래 시제 사용 ②Bangladesh·Antarctica(물리적 거리)<br>
+    Warrant 빈칸 = <b>"it is far away in time and space"</b> → 정답 ②
+  </div>
+</div>
+
+</div><!-- /sk-grid -->
+
+<!-- ═══════════ 순서·삽입 ═══════════ -->
+<div class="sdiv" id="sk-order"><div class="sdiv-l"></div><span class="sdiv-s">순서 배열 · 문장 삽입 — 36 · 37 · 38 · 39번</span><div class="sdiv-l"></div></div>
+<div class="sk-grid">
+
+<!-- 36·37번 순서 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--ce)"><span>36·37</span><span>순서</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--ce)">글의 순서 배열</span>
+      <h3>Centering · Chafe Given-New · Mauranen Shell</h3>
+      <p>Discourse Segment · Winter Matching · Labov 서사</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">판별 기준</div><div class="sk-src-v" style="color:var(--ce)">Segment<br>경계</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--an)">A-S</span><span class="pat" style="background:var(--mt)">M-T</span><span class="pat" style="background:var(--co)">C-C</span><span class="pat" style="background:var(--na)">N-D</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>첫 블록</b>: 지시사 없음 + 개념 첫 도입</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Shell Noun</b>: This/Such → 앞 블록 어떤 단어?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Given-New</b>: 앞 New → 다음 Given 연결</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>전개방식</b>: A-S/M-T 구조 파악</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Shell Noun 추적</b>: (A)(B)(C) 지시사 선행사</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>연결 확정</b>: New→Given 흐름 완성</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>전체 검증</b>: 주어진+순서 전체 자연스러운가?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>첫 블록 확정</b>이 핵심: 지시사 없는 블록</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>선행사 없는</b> 지시사 위치 소거 (⑦Mis)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>프레임 밖 블록</b> 소거 (①Intrusion)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>방향 역전 블록</b> 소거 (⑧Framing)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>남은 2개</b> → Shell Noun으로 확정</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wm" style="font-size:8px">⑦Mis</span><span class="wchip wi" style="font-size:8px">①Int</span><span class="wchip wf" style="font-size:8px">⑧Framing</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2023년 3월 고2 · 36번 (C)-(A)-(B)</span>
+    주어진: 습관 연속체 → (C): "hard end" 언어 = "breaking" 예시<br>
+    (A): "<b>This language</b>" = (C) 전체 캡슐화 → "break" 문제 제기<br>
+    (B): "<b>This word</b>" = (A)의 "break" 캡슐화 → 왜 틀렸는지 설명
+  </div>
+</div>
+
+<!-- 38·39번 삽입 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--ce)"><span>38·39</span><span>삽입</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--ce)">문장 삽입</span>
+      <h3>Kempson 의미 제약 · Chafe Given-New</h3>
+      <p>C-E 인과 사슬 · A-S · Mauranen · Centering Theory</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">삽입 위치</div><div class="sk-src-v" style="color:var(--ce)">의미<br>제약점</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--ce)">C-E</span><span class="pat" style="background:var(--an)">A-S</span><span class="pat" style="background:var(--de)">D-E</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>삽입 문장 분석</b>: 지시사·신구정보</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>C-E 구조</b>: 삽입이 원인? 결과?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Kempson 검증</b>: 앞 문장이 삽입을 요구?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>위치 후보</b>: Given-New 성립 위치</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>3문장 검증</b>: 앞→삽입→뒤 자연스러운가?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>앞 New = 삽입 Given</b> 성립 확인</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>삽입 New = 뒤 Given</b> 성립 확인</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>양방향</b> 모두 성립 위치 = 정답</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>선행사 없는</b> 지시사 위치 소거 (⑦Mis)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>인과 단절</b> 위치 소거 (⑤CER)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>새 소재 갑자기</b> 도입 소거 (①Int)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>3문장 검증</b>으로 최종 확정</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wm" style="font-size:8px">⑦Mis</span><span class="wchip wc" style="font-size:8px">⑤CER</span><span class="wchip wi" style="font-size:8px">①Int</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2025년 9월 고3 · 38번</span>
+    앞: "나무가 혹독한 겨울을 버티기 힘들다" → New: 겨울의 위협<br>
+    삽입: "<b>As winter approaches...plants can detect this change</b>" = Cause<br>
+    뒤: "<b>It signals to them</b>" → "It" = 삽입의 "this change" → ③ 위치
+  </div>
+</div>
+
+</div><!-- /sk-grid -->
+
+<!-- ═══════════ 요약·어휘·무관 ═══════════ -->
+<div class="sdiv" id="sk-etc"><div class="sdiv-l"></div><span class="sdiv-s">요약 · 어휘 · 무관문장 — 29 · 30 · 35 · 40번</span><div class="sdiv-l"></div></div>
+<div class="sk-grid">
+
+<!-- 40번 요약 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--an)"><span>40</span><span>요약[3점]</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--an)">요약문 완성</span>
+      <h3>Macro-rules · Chomsky Paraphrase · Winter</h3>
+      <p>A-S + C-C · van Dijk · Gavrilov Recognition Bias</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">정답 소스</div><div class="sk-src-v" style="color:var(--an)">(A)(B)<br>핵심어</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--an)">A-S</span><span class="pat" style="background:var(--co)">C-C</span><span class="pat" style="background:var(--ce)">C-E</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>A-S/C-C 구조</b>: 거시명제 확정</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>요약문 구조</b>: (A)=주어측 / (B)=서술측</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>(A) 역산</b>: 지문 주어측 Nucleus 핵심 명사</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>(B) 역산</b>: 지문 서술측 Nucleus 핵심 명사</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>(A)(B) 독립 예측</b>: 각각 Paraphrase 후보</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>쌍 검증</b>: (A)+(B) 조합이 거시명제와 등가?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>RB 역원칙</b>: 지문 단어 없는 쌍 = 정답</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>CER 경보</b>: (A)(B) 위치 swap된 선지 소거</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>지문 반대 어휘</b> 소거 (④Antonym)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>(A)(B) 위치 swap</b> 소거 (⑤CER)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>이중부정</b> 풀어 확인 (⑧Framing)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>RB 역원칙</b>: 지문 단어 없는 쌍 선택</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wa" style="font-size:8px">④Ant</span><span class="wchip wc" style="font-size:8px">⑤CER</span><span class="wchip wf" style="font-size:8px">⑧Framing</span><span class="wchip wrb" style="font-size:8px">RB</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2025년 9월 고3 · 40번</span>
+    literary fiction(캐릭터 재등장 드묾) ↔ genre/comics(빈번)<br>
+    (A) "hardly ever <b>resurface</b>" = 재등장 안 함<br>
+    (B) "undergo <b>variation</b>" = 다양한 손에 의해 변화 → 정답 ①
+  </div>
+</div>
+
+<!-- 29·30번 어법·어휘 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--co)"><span>29·30</span><span>어법·어휘[3점]</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--co)">어법 · 어휘</span>
+      <h3>RST Coherence · Kintsch 인과 · Winter 대칭</h3>
+      <p>Fillmore Frame 일관성 · C-E 화살표 · C-C 대칭 방향</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">판별 기준</div><div class="sk-src-v" style="color:var(--co)">인과·대조<br>방향</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--ce)">C-E</span><span class="pat" style="background:var(--co)">C-C</span><span class="pat" style="background:var(--mt)">M-T</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">전개방식 · 구조 파악</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>C-E 구조</b>: 인과 화살표 A→B 방향 표시</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>C-C 구조</b>: A축 속성 vs B축 속성 대조</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>어법</b>: 관계사 뒤 완전문장 여부 확인</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Framing</b>: 이중부정 표현 펴기</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>어휘</b>: 인과 방향 유지하는 어휘 예측</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>대입 검증</b>: 예측 어휘 넣어 문맥 자연스러운가?</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>프레임 일치</b>: 전개방식 프레임 안 어휘</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>어법</b>: which 뒤 완전문 → where 교체</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">오답 소거 순서</div><ul><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">1단계:</span><b>인과 역전</b> 어휘 소거 (⑤CER)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">2단계:</span><b>방향 반대</b> 어휘 소거 (④Antonym)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">3단계:</span><b>이중부정</b> 풀어 최종 확인 (⑧Framing)</li><li><span style="font-family:\'IBM Plex Mono\',monospace;font-size:10px;color:var(--dim);white-space:nowrap;margin-right:4px">4단계:</span><b>프레임 밖</b> 어휘 소거 (①Intrusion)</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wc" style="font-size:8px">⑤CER</span><span class="wchip wa" style="font-size:8px">④Ant</span><span class="wchip wf" style="font-size:8px">⑧Framing</span><span class="wchip wrb" style="font-size:8px">RB</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2025년 9월 고3 · 30번</span>
+    soft-path = 강 변동성 "수용" → ⑤ insignificant <b>→ significant</b><br>
+    C-C: hard-path(변동 제거) ↔ soft-path(변동 수용 = significant)<br>
+    Winter 대칭: 대조 방향 기준 → significant가 맥락 일치
+  </div>
+</div>
+
+<!-- 35번 무관문장 -->
+<div class="sk">
+  <div class="sk-h">
+    <div class="sk-num" style="color:var(--ch)"><span>35</span><span>무관</span></div>
+    <div class="sk-meta">
+      <span class="sk-badge" style="background:var(--ch)">무관문장</span>
+      <h3>Nucleus 프레임 이탈 탐지</h3>
+      <p>RST Coherence · Fillmore Frame · Centering Misattribution</p>
+    </div>
+    <div class="sk-src"><div class="sk-src-l">정답 유형</div><div class="sk-src-v" style="color:var(--ch)">①Int<br>⑦Mis</div></div>
+  </div>
+  <div class="sk-pats"><span class="sk-pats-l">전개방식</span><span class="pat" style="background:var(--mt)">M-T</span><span class="pat" style="background:var(--de)">D-E</span><span class="pat" style="background:var(--an)">A-S</span><span class="pat" style="background:var(--ch)">CL</span></div>
+  <div class="sk-b"><div class="sk-c"><div class="sk-cl" style="color:var(--mt)">5단계 알고리즘</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">①</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>전개방식 파악</b>: 3초</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">②</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>Nucleus 프레임</b>: 주제어 2~3개 확정</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">③</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>각 문장 검증</b>: 'Nucleus 지지하나?'</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">④</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>No 문장 = 후보</b>: 프레임 이탈 확인</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⑤</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>오답 유형</b>: ①Int / ⑦Mis 중 하나</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--an)">정답 확정 프로세스</div><div style="display:flex;flex-direction:column;gap:7px"><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">P</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>프레임 키워드</b>: 핵심 명사 2~3개</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">→</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>이탈 문장</b>: 키워드와 무관한 소재/주체</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">✓</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>위치</b>: 대부분 ③ 또는 ④번 문장</span></div><div style="display:flex;gap:6px;align-items:baseline"><span style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);flex-shrink:0;width:22px;align-self:flex-start;padding-top:2px">⚠</span><span style="font-size:12.5px;color:#222;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere"><b>RB 주의</b>: 지문 단어 있어도 주체 바뀌면 ⑦Mis</span></div></div></div><div class="sk-c"><div class="sk-cl" style="color:var(--wac)">탐지 신호 · 유형</div><ul><li><b>①Intrusion</b>: 프레임 밖 소재 등장</li><li><b>⑦Misattribution</b>: 주체 swap (employer↔employee)</li><li><b>RB 동반</b>: 지문 단어 재활용+소재 전환</li><li><b>위치</b>: 대부분 ③④번 문장</li></ul><div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:6px"><span class="wchip wi" style="font-size:8px">①Int</span><span class="wchip wm" style="font-size:8px">⑦Mis</span><span class="wchip wrb" style="font-size:8px">RB</span></div></div></div>
+  <div class="sk-f"><span class="sk-fl">실전 예시 — 2025년 9월 고3 · 35번</span>
+    Nucleus 프레임: "mentors → workers(employees) → diverse network"<br>
+    ④번: "personal development of <b>employers</b>" → <b>workers가 아닌 employers</b><br>
+    = ⑦ Misattribution (주체 swap) = 정답 ④
+  </div>
+</div>
+
+</div><!-- /sk-grid -->
+
+<!-- ═══════════ 마스터 매트릭스 ═══════════ -->
+<div class="sdiv" id="master"><div class="sdiv-l"></div><span class="sdiv-s">마스터 매트릭스 — 출제유형 × 전개방식 × 이론 × 오답 × 공식</span><div class="sdiv-l"></div></div>
+<div style="overflow-x:auto;margin-bottom:40px">
+<table class="mtx">
+<thead>
+  <tr>
+    <th>유형</th><th>번호</th><th>빈출 전개방식</th><th>핵심 이론</th><th>정답 소스</th><th>주요 오답 (4그룹 v2)</th><th>30초 핵심 공식</th>
+  </tr>
+</thead>
+<tbody>
+  <tr><td style="color:var(--mt)">필자 주장</td><td>20</td><td><span class="pat" style="background:var(--mt);font-size:8px">M-T</span></td><td>RST · Toulmin · Hyland Booster</td><td>Slot B Nucleus</td><td><span class="wchip wt" style="font-size:8px">⑥TBI</span> <span class="wchip wi" style="font-size:8px">①Int</span></td><td>Concession-Rebuttal 쌍 → Nucleus = You should/must</td></tr>
+  <tr><td style="color:var(--de)">함축의미</td><td>21 [3점]</td><td><span class="pat" style="background:var(--na);font-size:8px">N-D</span></td><td>Grice · Conceptual Metaphor · Labov Coda</td><td>Implicature</td><td><span class="wchip wa" style="font-size:8px">④Ant</span> <span class="wchip wf" style="font-size:8px">⑧Framing</span></td><td>표면 해석 금지 → 프레임 매핑 → Coda 교훈</td></tr>
+  <tr><td style="color:var(--mt)">글의 요지</td><td>22</td><td><span class="pat" style="background:var(--mt);font-size:8px">M-T</span> <span class="pat" style="background:var(--de);font-size:8px">D-E</span></td><td>Macro-rules · RST · Hedge</td><td>거시명제</td><td><span class="wchip wt" style="font-size:8px">⑥TBI</span> <span class="wchip ws" style="font-size:8px">②Sub</span></td><td>예시 삭제 → 일반화 → 구성 = 거시명제</td></tr>
+  <tr><td style="color:var(--de)">글의 주제</td><td>23</td><td><span class="pat" style="background:var(--de);font-size:8px">D-E</span> <span class="pat" style="background:var(--an);font-size:8px">A-S</span></td><td>Macro-rules · van Dijk · Rosch</td><td>거시명제</td><td><span class="wchip ws" style="font-size:8px">②Sub</span> <span class="wchip wo" style="font-size:8px">③Sco</span></td><td>바구니 크기 이중 검증 → Sub/Scope 소거</td></tr>
+  <tr><td style="color:var(--an)">글의 제목</td><td>24 [3점]</td><td><span class="pat" style="background:var(--an);font-size:8px">A-S</span> <span class="pat" style="background:var(--mt);font-size:8px">M-T</span></td><td>Macro-rules · Gavrilov RB · Aristotle</td><td>역설·압축</td><td><span class="wchip wi" style="font-size:8px">①Int(Virus)</span> <span class="wchip ws" style="font-size:8px">②Sub</span></td><td>Virus Code 의심 → 거시명제 역설 표현</td></tr>
+  <tr><td style="color:var(--co)">어법·어휘</td><td>29·30 [3점]</td><td><span class="pat" style="background:var(--ce);font-size:8px">C-E</span> <span class="pat" style="background:var(--co);font-size:8px">C-C</span></td><td>RST Coherence · Kintsch · Winter</td><td>인과·대조 방향</td><td><span class="wchip wc" style="font-size:8px">⑤CER</span> <span class="wchip wf" style="font-size:8px">⑧Framing</span></td><td>A→B 화살표 유지 어휘 / which→완전문→where</td></tr>
+  <tr><td style="color:var(--de)">빈칸(앞)</td><td>31</td><td><span class="pat" style="background:var(--de);font-size:8px">D-E</span> <span class="pat" style="background:var(--ps);font-size:8px">P-S</span></td><td>Fillmore · Mauranen Shell · SPSE</td><td>Definition/Claim</td><td><span class="wchip wi" style="font-size:8px">①Int</span> <span class="wchip wa" style="font-size:8px">④Ant</span></td><td>Such ___ = 앞 단락 공통 프레임 이름</td></tr>
+  <tr><td style="color:var(--de)">빈칸(중)</td><td>32 [3점]</td><td><span class="pat" style="background:var(--co);font-size:8px">C-C</span> <span class="pat" style="background:var(--ce);font-size:8px">C-E</span></td><td>Winter · Werth DST · Kintsch</td><td>Contrast/Warrant</td><td><span class="wchip wc" style="font-size:8px">⑤CER</span> <span class="wchip wi" style="font-size:8px">①Int</span></td><td>A축 속성 목록 → 반대 = B축 빈칸</td></tr>
+  <tr><td style="color:var(--de)">빈칸(핵)</td><td>33</td><td><span class="pat" style="background:var(--an);font-size:8px">A-S</span> <span class="pat" style="background:var(--de);font-size:8px">D-E</span></td><td>Kintsch C-I · Macro-rules · Bereiter</td><td>Synthesis</td><td><span class="wchip wa" style="font-size:8px">④Ant</span> <span class="wchip wf" style="font-size:8px">⑧Framing</span></td><td>Evidence 목록 → 귀납 → 중심 노드</td></tr>
+  <tr><td style="color:var(--ps)">빈칸(킬러)</td><td>34 [3점]</td><td><span class="pat" style="background:var(--ps);font-size:8px">P-S</span> <span class="pat" style="background:var(--mt);font-size:8px">M-T</span></td><td>Toulmin Warrant · SPSE · Swales</td><td>Warrant/Cause</td><td><span class="wchip wc" style="font-size:8px">⑤CER</span> <span class="wchip wf" style="font-size:8px">⑧Framing</span> <span class="wchip wkc" style="font-size:8px">KC</span></td><td>Data 단서 2+ 통합 → Warrant 역산</td></tr>
+  <tr><td style="color:var(--ch)">무관문장</td><td>35</td><td>전부</td><td>RST Coherence · Fillmore · Centering</td><td>Intrusion/Mis</td><td><span class="wchip wi" style="font-size:8px">①Int</span> <span class="wchip wm" style="font-size:8px">⑦Mis</span></td><td>Nucleus 프레임 → 이탈 문장 = 정답</td></tr>
+  <tr><td style="color:var(--ce)">순서 배열</td><td>36·37</td><td><span class="pat" style="background:var(--an);font-size:8px">A-S</span> <span class="pat" style="background:var(--mt);font-size:8px">M-T</span></td><td>Centering · Chafe · Mauranen Shell</td><td>Segment 경계</td><td><span class="wchip wm" style="font-size:8px">⑦Mis</span> <span class="wchip wi" style="font-size:8px">①Int</span></td><td>Shell Noun 선행사 추적 → Given-New 연결</td></tr>
+  <tr><td style="color:var(--ce)">문장 삽입</td><td>38·39 [3점]</td><td><span class="pat" style="background:var(--ce);font-size:8px">C-E</span> <span class="pat" style="background:var(--an);font-size:8px">A-S</span></td><td>Kempson · Chafe · Mauranen</td><td>의미 제약 충족</td><td><span class="wchip wm" style="font-size:8px">⑦Mis</span> <span class="wchip wc" style="font-size:8px">⑤CER</span></td><td>앞 New = 삽입 Given ✓ → 뒤 Given ✓</td></tr>
+  <tr><td style="color:var(--an)">요약 완성</td><td>40 [3점]</td><td><span class="pat" style="background:var(--an);font-size:8px">A-S</span> <span class="pat" style="background:var(--co);font-size:8px">C-C</span></td><td>Macro-rules · Chomsky · Winter</td><td>(A)(B) 핵심어</td><td><span class="wchip wa" style="font-size:8px">④Ant</span> <span class="wchip wc" style="font-size:8px">⑤CER</span></td><td>거시명제 핵심 명사 2개 → Paraphrase</td></tr>
+</tbody>
+</table>
+</div>
+
+</div><!-- /main -->
+
+<button class="back-top" onclick="goTo('top')">↑ TOP</button>
+
+<!-- ══ 4그룹 8분류 + 프로토콜 v2 ══ -->
+<div class="sdiv" id="taxonomy"><div class="sdiv-l"></div><span class="sdiv-s">오답 4그룹 8분류 체계 v2 + 4단계 소거 프로토콜</span><div class="sdiv-l"></div></div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px">
+
+  <!-- 4그룹 8분류 -->
+  <div style="border:1px solid var(--border);overflow:hidden">
+    <div style="background:var(--ink);color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.2em;padding:9px 14px;text-transform:uppercase">WRONG-ANSWER TAXONOMY v2 — 4그룹 8분류</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+
+      <div style="padding:12px 14px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;color:var(--wic);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">GROUP 1 · 소재 문제</div>
+        <div style="font-style:italic;font-size:11px;color:var(--dim);margin-bottom:8px">"이 내용이 지문에 있나?"</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:6px"><span class="wchip wi">① Intrusion</span><span style="font-size:11.5px;color:#333">지문 밖 소재 침입 · 3초 소거</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><span class="wchip ws">② Subset</span><span style="font-size:11.5px;color:#333">지붕 테스트 실패 · Too Narrow</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><span class="wchip wo">③ Scope Creep</span><span style="font-size:11.5px;color:#333">과잉 일반화 · 극단어 삽입</span></div>
+        </div>
+        <div style="margin-top:8px;font-size:11px;color:var(--dim);font-family:'IBM Plex Mono',monospace;">이론: Van Dijk · Bernstein 폐쇄계</div>
+      </div>
+
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border)">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;color:var(--wac);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">GROUP 2 · 방향 문제</div>
+        <div style="font-style:italic;font-size:11px;color:var(--dim);margin-bottom:8px">"논지 방향(Slot B)이 맞나?"</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:6px"><span class="wchip wa">④ Antonym</span><span style="font-size:11.5px;color:#333">Attribute 구간 통념 재활용</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><span class="wchip wc">⑤ C-E Reversal</span><span style="font-size:11.5px;color:#333">화살표 A→B를 B→A로</span></div>
+        </div>
+        <div style="margin-top:8px;font-size:11px;color:var(--dim);font-family:'IBM Plex Mono',monospace;">이론: Kintsch · Zacks Event Seg · Appraisal</div>
+      </div>
+
+      <div style="padding:12px 14px;border-right:1px solid var(--border)">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;color:var(--wtc);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">GROUP 3 · 위치 문제</div>
+        <div style="font-style:italic;font-size:11px;color:var(--dim);margin-bottom:8px">"핵심 자리(Slot B)에서 왔나?"</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:6px"><span class="wchip wt">⑥ TBI</span><span style="font-size:11.5px;color:#333">Attribute(Slot A) 구간 내용</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><span class="wchip wm">⑦ Misattribution</span><span style="font-size:11.5px;color:#333">Grosz Center 주체 swap</span></div>
+        </div>
+        <div style="margin-top:8px;font-size:11px;color:var(--dim);font-family:'IBM Plex Mono',monospace;">이론: Hyland Slot A/B · Appraisal Proclaim · Grosz</div>
+      </div>
+
+      <div style="padding:12px 14px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;color:var(--wfc);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">GROUP 4 · 프레임 문제 ★ NEW</div>
+        <div style="font-style:italic;font-size:11px;color:var(--dim);margin-bottom:8px">"이중부정·프레임 전환이 없나?"</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:6px"><span class="wchip wf">⑧ Framing Effect</span><span style="font-size:11.5px;color:#333">이중부정·반의어 치환으로 뒤집기</span></div>
+        </div>
+        <div style="margin-top:6px;font-size:11.5px;color:#555;line-height:1.65;word-break:keep-all">
+          패턴A: "A must increase" → "A must <em style="color:var(--wfc)">not</em> decrease"<br>
+          패턴B: "cognitively flexible" → "not cognitively <em style="color:var(--wfc)">rigid</em>"<br>
+          패턴C: 긍정↔부정 프레임 교체
+        </div>
+        <div style="margin-top:6px;font-size:11px;color:var(--dim);font-family:'IBM Plex Mono',monospace;">이론: Kahneman Framing · Chomsky 심층구조 · Goldberg</div>
+      </div>
+
+    </div>
+
+    <!-- RB + KC -->
+    <div style="border-top:1px solid var(--border);padding:12px 14px;background:var(--cream)">
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <div style="flex:1;min-width:180px">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="wchip wrb">RB 결합 메커니즘</span><span style="font-size:11.5px;font-weight:700;color:#333">Recognition Bias — 모든 그룹에 결합</span></div>
+          <div style="font-size:12px;color:#444;line-height:1.65;word-break:keep-all">지문 핵심 단어 3개+ 재활용 → 친숙함 유발 → 소재·방향·위치·프레임 중 하나 교란. <strong>지문 단어 많을수록 오히려 더 의심.</strong> 정답 = 지문 단어 없는 Paraphrase.</div>
+        </div>
+        <div style="flex:1;min-width:180px">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="wchip wkc">KC 킬러 Construction</span><span style="font-size:11.5px;font-weight:700;color:#333">복합 함정 — 34번·37번 특화</span></div>
+          <div style="font-size:12px;color:#444;line-height:1.65;word-break:keep-all">RB+④Antonym / RB+③Scope+⑧Framing / ⑤CER+⑧Framing 동시 결합. <strong>4단계 순서대로 실행해야만 탐지.</strong> 느낌으로 소거 금지.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4단계 프로토콜 v2 -->
+  <div style="border:1px solid var(--border);overflow:hidden">
+    <div style="background:var(--ink);color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.2em;padding:9px 14px;text-transform:uppercase">ELIMINATION PROTOCOL v2 — 42분 기준 실전 소거 순서</div>
+    <div style="display:flex;flex-direction:column">
+
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:start">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--wic);flex-shrink:0;width:28px;text-align:center;line-height:1.2">1</div>
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:var(--wic);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">소재 검증 — "지문에 있는 이야기인가?"</div>
+          <div style="font-size:12.5px;color:#333;line-height:1.7;word-break:keep-all">핵심 명사 지문 검색 → 없으면 <strong>3초 소거.</strong> RB 주의: 지문 단어가 있어도 의미가 바뀌었으면 2단계로.</div>
+          <div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap"><span class="wchip wi">① Intrusion</span><span class="wchip ws">② Subset</span><span class="wchip wo">③ Scope Creep</span></div>
+        </div>
+      </div>
+
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:start">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--wac);flex-shrink:0;width:28px;text-align:center;line-height:1.2">2</div>
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:var(--wac);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">방향 검증 — "Slot B(Proclaim) 방향인가?"</div>
+          <div style="font-size:12.5px;color:#333;line-height:1.7;word-break:keep-all">Appraisal: <strong>Disclaim(However/But) + Proclaim(clearly/must)</strong> 이후 = Slot B. 인과 화살표 A→B 유지 여부 확인.</div>
+          <div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap"><span class="wchip wa">④ Antonym</span><span class="wchip wc">⑤ C-E Reversal</span></div>
+        </div>
+      </div>
+
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:start">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--wtc);flex-shrink:0;width:28px;text-align:center;line-height:1.2">3</div>
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:var(--wtc);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">위치 검증 — "Nucleus/Slot B에서 온 내용인가?"</div>
+          <div style="font-size:12.5px;color:#333;line-height:1.7;word-break:keep-all">소재·방향이 맞아도 <strong>Attribute(According to / Many believe)</strong> 구간 = Slot A = TBI. 주어 자리 Grosz Center 일치 확인.</div>
+          <div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap"><span class="wchip wt">⑥ TBI</span><span class="wchip wm">⑦ Misattribution</span></div>
+        </div>
+      </div>
+
+      <div style="padding:12px 14px;display:flex;gap:12px;align-items:start">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--wfc);flex-shrink:0;width:28px;text-align:center;line-height:1.2">4</div>
+        <div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:var(--wfc);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">프레임 검증 ★NEW — "이중부정·프레임 전환이 없나?"</div>
+          <div style="font-size:12.5px;color:#333;line-height:1.7;word-break:keep-all">소재·방향·위치가 모두 맞아 보여도 <strong>이중부정(not A)·반의어 치환으로 최종 의미가 뒤집히면 소거.</strong> Chomsky 심층 구조 최종 참/거짓만 비교.</div>
+          <div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap"><span class="wchip wf">⑧ Framing Effect</span><span class="wchip wkc">KC 킬러 복합</span></div>
+        </div>
+      </div>
+
+    </div>
+    <div style="border-top:1px solid var(--border);padding:9px 14px;background:var(--cream);font-size:12px;color:var(--dim);line-height:1.65;word-break:keep-all">
+      <strong>42분 압박 시:</strong> ①소재 → ②방향 순서로만 해도 오답 80% 소거. ③④단계는 2개로 좁혀진 후 적용.
+      <span class="wchip wrb" style="margin-left:6px">RB 역원칙</span> 지문 단어 많을수록 더 의심.
+    </div>
+  </div>
+
+</div>
+
+<!-- nav 링크 추가 -->
+<footer>
+  <strong>수능 영어 핵심 스킬 요약 — 출제유형 × 전개방식 × 이론 통합 레퍼런스</strong>
+  이론 근거: RST Mann&amp;Thompson · Toulmin · Macro-rules van Dijk · Hoey SPSE · Winter Matching · Centering Grosz&amp;Sidner · Chafe Given-New · Mauranen Shell · Fillmore Frame · Grice Implicature · Hyland Hedge/Booster · Labov 서사 · Kintsch C-I · Swales CARS · Gavrilov RB<br>
+  오답 체계: 7-Type Taxonomy (Intrusion · Subset · Scope Creep · Antonym · C-E Reversal · TBI · Misattribution) — 오답 훈련 매뉴얼 기준
+</footer>
+
+<script>
+function goTo(id){
+  try{
+    var el=document.getElementById(id);if(!el)return;
+    var t=0,o=el;
+    while(o){t+=o.offsetTop||0;o=o.offsetParent;}
+    window.scrollTo(0,t-50);
+  }catch(e){}
+}
+var navIds=['flow','con-reb','sk-claim','sk-topic','sk-blank','sk-order','sk-etc','master','taxonomy'];
+window.addEventListener('scroll',function(){
+  try{
+    var cur='';
+    navIds.forEach(function(id){
+      var el=document.getElementById(id);
+      if(el&&window.scrollY>=el.offsetTop-80)cur=id;
+    });
+    document.querySelectorAll('.nav a').forEach(function(a){
+      var oc=a.getAttribute('onclick')||'';
+      a.classList.toggle('on',oc.indexOf("'"+cur+"'")>-1);
+    });
+  }catch(e){}
+},{passive:true});
+</script>
+</body>
+</html>
