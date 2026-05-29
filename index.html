@@ -209,6 +209,22 @@ footer strong{color:var(--gold);display:block;font-size:11px;margin-bottom:6px}
 /* 정답 확정 steps 번호 색상 */
 .sk-b .sk-c:nth-child(2) .sk-cl::before{content:"";display:inline-block;width:6px;height:6px;background:var(--an);border-radius:50%;margin-right:6px;vertical-align:middle}
 .sk-b span b{white-space:nowrap;color:var(--ink);font-weight:700}
+
+/* ── taxonomy 가독성 ── */
+#taxonomy b{white-space:nowrap}
+#taxonomy div[style*="font-size:12px"]{word-break:keep-all;overflow-wrap:break-word}
+#taxonomy div[style*="font-size:11.5px"]{word-break:keep-all;overflow-wrap:break-word}
+#taxonomy .wchip{white-space:nowrap}
+/* 4그룹 각 셀 border — inner grid에서 경계 유지 */
+#taxonomy div[style*="padding:12px 14px;border-right"]{min-width:0;overflow:hidden}
+#taxonomy div[style*="padding:12px 14px;border-bottom"]{min-width:0;overflow:hidden}
+/* Elimination protocol 단계 숫자 */
+#taxonomy div[style*="font-size:22px"]{flex-shrink:0;width:28px;text-align:center}
+
+/* 이론 monospace 텍스트 줄바꿈 */
+#taxonomy div[style*="IBM Plex Mono"]{word-break:break-all;overflow-wrap:anywhere}
+/* 4그룹 셀 내부 flex 아이템 */
+#taxonomy .wchip+span,#taxonomy span+.wchip{word-break:keep-all}
 </style>
 </head>
 <body>
@@ -695,12 +711,12 @@ footer strong{color:var(--gold);display:block;font-size:11px;margin-bottom:6px}
 <!-- ══ 4그룹 8분류 + 프로토콜 v2 ══ -->
 <div class="sdiv" id="taxonomy"><div class="sdiv-l"></div><span class="sdiv-s">오답 4그룹 8분류 체계 v2 + 4단계 소거 프로토콜</span><div class="sdiv-l"></div></div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:14px;margin-bottom:28px">
 
   <!-- 4그룹 8분류 -->
   <div style="border:1px solid var(--border);overflow:hidden">
     <div style="background:var(--ink);color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.2em;padding:9px 14px;text-transform:uppercase">WRONG-ANSWER TAXONOMY v2 — 4그룹 8분류</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:0">
 
       <div style="padding:12px 14px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)">
         <div style="font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:700;color:var(--wic);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px">GROUP 1 · 소재 문제</div>
@@ -769,7 +785,7 @@ footer strong{color:var(--gold);display:block;font-size:11px;margin-bottom:6px}
     <div style="background:var(--ink);color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.2em;padding:9px 14px;text-transform:uppercase">ELIMINATION PROTOCOL v2 — 42분 기준 실전 소거 순서</div>
     <div style="display:flex;flex-direction:column">
 
-      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:start">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:start">
         <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--wic);flex-shrink:0;width:28px;text-align:center;line-height:1.2">1</div>
         <div>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:var(--wic);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">소재 검증 — "지문에 있는 이야기인가?"</div>
@@ -778,7 +794,7 @@ footer strong{color:var(--gold);display:block;font-size:11px;margin-bottom:6px}
         </div>
       </div>
 
-      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:start">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:start">
         <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--wac);flex-shrink:0;width:28px;text-align:center;line-height:1.2">2</div>
         <div>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:var(--wac);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">방향 검증 — "Slot B(Proclaim) 방향인가?"</div>
@@ -787,7 +803,7 @@ footer strong{color:var(--gold);display:block;font-size:11px;margin-bottom:6px}
         </div>
       </div>
 
-      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:start">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:start">
         <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:700;color:var(--wtc);flex-shrink:0;width:28px;text-align:center;line-height:1.2">3</div>
         <div>
           <div style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;color:var(--wtc);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">위치 검증 — "Nucleus/Slot B에서 온 내용인가?"</div>
